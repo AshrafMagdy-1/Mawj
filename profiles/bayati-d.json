@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "degrees": [
+    {
+      "toleranceCents": 25,
+      "cents": 0,
+      "label": "D / Dugah",
+      "role": "tonic",
+      "enabled": true
+    },
+    {
+      "toleranceCents": 25,
+      "cents": 150,
+      "label": "E half-flat / Sikah",
+      "role": "stable",
+      "enabled": true
+    },
+    {
+      "toleranceCents": 25,
+      "cents": 300,
+      "label": "F / Jaharkah",
+      "role": "stable",
+      "enabled": true
+    },
+    {
+      "toleranceCents": 25,
+      "cents": 500,
+      "label": "G / Nawa",
+      "role": "stable",
+      "enabled": true
+    },
+    {
+      "toleranceCents": 25,
+      "cents": 700,
+      "label": "A / Husseini",
+      "role": "stable",
+      "enabled": true
+    },
+    {
+      "toleranceCents": 25,
+      "cents": 800,
+      "label": "Bb / Ajam",
+      "role": "stable",
+      "enabled": true
+    },
+    {
+      "toleranceCents": 25,
+      "cents": 1000,
+      "label": "C / Kurdan",
+      "role": "stable",
+      "enabled": true
+    },
+    {
+      "toleranceCents": 25,
+      "cents": 1200,
+      "label": "D / Muhayyar",
+      "role": "tonic",
+      "enabled": true
+    }
+  ],
+  "name": "Bayati",
+  "family": "Eastern",
+  "tonic": "D",
+  "authoringNotes": "Preset starting point, not a universal authority. Edit cents for the source performer/tradition; add ascendingCents and descendingCents as needed.",
+  "description": "Approximate teaching model; Bayati intonation and degree variants vary by performance and repertoire.",
+  "referenceHz": 440
+}

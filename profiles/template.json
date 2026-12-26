@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "name": "New maqam profile",
+  "family": "Eastern",
+  "tonic": "C",
+  "referenceHz": 261.625565,
+  "description": "Blank editable tuning profile. Fill the degrees using a chosen musical reference before correction is enabled.",
+  "degrees": [
+    { "label": "Tonic", "cents": 0, "toleranceCents": 25, "enabled": true, "role": "tonic" }
+  ],
+  "authoringNotes": "Template only. Add measured/approved scale degrees; use ascendingCents and descendingCents for context-specific variants."
+}

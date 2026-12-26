@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "degrees": [
+    {
+      "toleranceCents": 25,
+      "cents": 0,
+      "label": "C",
+      "role": "tonic",
+      "enabled": true
+    },
+    {
+      "toleranceCents": 25,
+      "cents": 200,
+      "label": "D",
+      "role": "stable",
+      "enabled": true
+    },
+    {
+      "toleranceCents": 25,
+      "cents": 350,
+      "label": "E half-flat",
+      "role": "stable",
+      "enabled": true
+    },
+    {
+      "toleranceCents": 25,
+      "cents": 500,
+      "label": "F",
+      "role": "stable",
+      "enabled": true
+    },
+    {
+      "toleranceCents": 25,
+      "cents": 700,
+      "label": "G",
+      "role": "stable",
+      "enabled": true
+    },
+    {
+      "toleranceCents": 25,
+      "cents": 900,
+      "label": "A",
+      "role": "stable",
+      "enabled": true
+    },
+    {
+      "toleranceCents": 25,
+      "cents": 1050,
+      "label": "B half-flat",
+      "role": "stable",
+      "enabled": true
+    },
+    {
+      "toleranceCents": 25,
+      "cents": 1200,
+      "label": "C",
+      "role": "tonic",
+      "enabled": true
+    }
+  ],
+  "name": "Rast",
+  "family": "Eastern",
+  "tonic": "C",
+  "authoringNotes": "Preset starting point, not a universal authority. Edit cents for the source performer/tradition; add ascendingCents and descendingCents as needed.",
+  "description": "Approximate common Rast model; intonation may vary by region and melodic context.",
+  "referenceHz": 440
+}

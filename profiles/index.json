@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "profiles": [
+    {
+      "name": "Bayati",
+      "id": "bayati-d",
+      "family": "Eastern",
+      "tonic": "D",
+      "file": "bayati-d.json"
+    },
+    {
+      "name": "Rast",
+      "id": "rast-c",
+      "family": "Eastern",
+      "tonic": "C",
+      "file": "rast-c.json"
+    },
+    {
+      "name": "Hijaz",
+      "id": "hijaz-d",
+      "family": "Eastern",
+      "tonic": "D",
+      "file": "hijaz-d.json"
+    },
+    {
+      "name": "Nahawand",
+      "id": "nahawand-c",
+      "family": "Eastern",
+      "tonic": "C",
+      "file": "nahawand-c.json"
+    },
+    {
+      "name": "Kurd",
+      "id": "kurd-d",
+      "family": "Eastern",
+      "tonic": "D",
+      "file": "kurd-d.json"
+    },
+    {
+      "name": "Ajam",
+      "id": "ajam-c",
+      "family": "Eastern",
+      "tonic": "C",
+      "file": "ajam-c.json"
+    }
+  ]
+}
