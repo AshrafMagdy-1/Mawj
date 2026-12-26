@@ -1,5 +1,7 @@
 #pragma once
 #include <juce_audio_utils/juce_audio_utils.h>
+#include <signalsmith-stretch.h>
+#include <atomic>
 #include <vector>
 #include "PitchTracker.h"
 
@@ -14,6 +16,7 @@ struct MawjDegree
 struct MawjProfile
 {
     double referenceHz = 440.0;
+    int tonicPitchClass = 0;
     juce::String name;
     juce::String tonic;
     juce::String family;
@@ -60,11 +63,19 @@ public:
     void setSelectedProfile (const juce::String&);
     const MawjProfile* getSelectedProfileData() const;
     MawjLivePitch getLivePitch() const;
+    double getCorrectionOffsetCents (double frequencyHz) const noexcept;
+    juce::AudioProcessorValueTreeState parameters;
 
 private:
+    static juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
     void loadBundledProfiles();
     std::vector<MawjProfile> profileData;
     MawjPitchTracker pitchTracker;
+    signalsmith::stretch::SignalsmithStretch<float> shifter;
+    juce::AudioBuffer<float> inputBuffer;
+    juce::AudioBuffer<float> shiftedBuffer;
+    double smoothedShiftCents = 0.0;
+    std::atomic<int> selectedProfileIndex { -1 };
     juce::String selectedProfile { "Bayati · D" };
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MawjAudioProcessor)
 };

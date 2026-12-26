@@ -3,7 +3,7 @@
 MawjAudioProcessorEditor::MawjAudioProcessorEditor (MawjAudioProcessor& p)
     : AudioProcessorEditor (&p), processor (p)
 {
-    setSize (620, 560);
+    setSize (680, 690);
     startTimerHz (20);
     title.setText ("Mawj", juce::dontSendNotification);
     title.setFont (juce::Font (juce::FontOptions (30.0f, juce::Font::bold)));
@@ -42,7 +42,40 @@ MawjAudioProcessorEditor::MawjAudioProcessorEditor (MawjAudioProcessor& p)
     degreeList.setColour (juce::TextEditor::textColourId, juce::Colour (0xffd8e2e9));
     degreeList.setColour (juce::TextEditor::outlineColourId, juce::Colour (0xff293440));
     addAndMakeVisible (degreeList);
-    status.setText ("PROFILE DATA  ·  AUDIO PASSES THROUGH UNCHANGED", juce::dontSendNotification);
+
+    auto configureSlider = [] (juce::Slider& slider, const juce::String& suffix)
+    {
+        slider.setSliderStyle (juce::Slider::LinearHorizontal);
+        slider.setTextBoxStyle (juce::Slider::TextBoxRight, false, 48, 20);
+        slider.setTextValueSuffix (suffix);
+        slider.setColour (juce::Slider::trackColourId, juce::Colour (0xff56d6c2));
+        slider.setColour (juce::Slider::textBoxTextColourId, juce::Colour (0xffd8e2e9));
+        slider.setColour (juce::Slider::textBoxBackgroundColourId, juce::Colour (0xff0d131a));
+        slider.setColour (juce::Slider::textBoxOutlineColourId, juce::Colour (0xff293440));
+    };
+    configureSlider (correctionSlider, "%");
+    configureSlider (speedSlider, " ms");
+    configureSlider (toleranceSlider, " cents");
+    addAndMakeVisible (correctionSlider);
+    addAndMakeVisible (speedSlider);
+    addAndMakeVisible (toleranceSlider);
+    correctionAttachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (
+        processor.parameters, "correction", correctionSlider);
+    speedAttachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (
+        processor.parameters, "speedMs", speedSlider);
+    toleranceAttachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (
+        processor.parameters, "toleranceCents", toleranceSlider);
+    for (auto* label : { &correctionLabel, &speedLabel, &toleranceLabel })
+    {
+        label->setFont (juce::Font (juce::FontOptions (9.0f, juce::Font::bold)));
+        label->setColour (juce::Label::textColourId, juce::Colour (0xff82909d));
+        addAndMakeVisible (*label);
+    }
+    correctionLabel.setText ("AMOUNT", juce::dontSendNotification);
+    speedLabel.setText ("RETUNE SPEED", juce::dontSendNotification);
+    toleranceLabel.setText ("TOLERANCE", juce::dontSendNotification);
+
+    status.setText ("PITCH CORRECTION  ·  LIVE MONOPHONIC MODE", juce::dontSendNotification);
     status.setFont (juce::Font (juce::FontOptions (10.0f)));
     status.setColour (juce::Label::textColourId, juce::Colour (0xffe5b66c));
     addAndMakeVisible (status);
@@ -93,6 +126,7 @@ void MawjAudioProcessorEditor::paint (juce::Graphics& g)
     g.setFont (juce::Font (juce::FontOptions (9.0f, juce::Font::bold)));
     g.drawText ("PROFILE NOTES", 42, 248, getWidth() - 84, 16, juce::Justification::left);
     g.drawText ("DEGREES", 42, 320, getWidth() - 84, 16, juce::Justification::left);
+    g.drawText ("CORRECTION", 42, 540, getWidth() - 84, 16, juce::Justification::left);
 }
 
 void MawjAudioProcessorEditor::resized()
@@ -103,7 +137,13 @@ void MawjAudioProcessorEditor::resized()
     profiles.setBounds (42, 202, getWidth() - 84, 34);
     livePitch.setBounds (142, 136, getWidth() - 202, 19);
     profileInfo.setBounds (42, 265, getWidth() - 84, 45);
-    degreeList.setBounds (42, 340, getWidth() - 84, getHeight() - 406);
+    degreeList.setBounds (42, 340, getWidth() - 84, 190);
+    correctionLabel.setBounds (42, 560, 170, 14);
+    speedLabel.setBounds (224, 560, 170, 14);
+    toleranceLabel.setBounds (406, 560, 170, 14);
+    correctionSlider.setBounds (42, 578, 170, 30);
+    speedSlider.setBounds (224, 578, 170, 30);
+    toleranceSlider.setBounds (406, 578, 170, 30);
     status.setBounds (42, getHeight() - 54, getWidth() - 84, 18);
 }
 
