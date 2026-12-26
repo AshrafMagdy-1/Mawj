@@ -1,6 +1,7 @@
 #pragma once
 #include <juce_audio_utils/juce_audio_utils.h>
 #include <vector>
+#include "PitchTracker.h"
 
 struct MawjDegree
 {
@@ -12,12 +13,22 @@ struct MawjDegree
 
 struct MawjProfile
 {
+    double referenceHz = 440.0;
     juce::String name;
     juce::String tonic;
     juce::String family;
     juce::String description;
     std::vector<MawjDegree> degrees;
     juce::String displayName() const { return name + " · " + tonic; }
+};
+
+struct MawjLivePitch
+{
+    double frequencyHz = 0.0;
+    double confidence = 0.0;
+    double offsetCents = 0.0;
+    juce::String note;
+    juce::String targetDegree;
 };
 
 class MawjAudioProcessor final : public juce::AudioProcessor
@@ -48,10 +59,13 @@ public:
     juce::String getSelectedProfile() const { return selectedProfile; }
     void setSelectedProfile (const juce::String&);
     const MawjProfile* getSelectedProfileData() const;
+    MawjLivePitch getLivePitch() const;
 
 private:
     void loadBundledProfiles();
     std::vector<MawjProfile> profileData;
+    MawjPitchTracker pitchTracker;
     juce::String selectedProfile { "Bayati · D" };
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MawjAudioProcessor)
 };
+

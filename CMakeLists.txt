@@ -27,7 +27,7 @@ juce_add_plugin(Mawj
     COPY_PLUGIN_AFTER_BUILD FALSE
 )
 
-target_sources(Mawj PRIVATE Source/PluginProcessor.cpp Source/PluginEditor.cpp)
+target_sources(Mawj PRIVATE Source/PluginProcessor.cpp Source/PluginEditor.cpp Source/PitchTracker.cpp)
 target_compile_features(Mawj PRIVATE cxx_std_17)
 target_compile_definitions(Mawj PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
 target_link_libraries(Mawj PRIVATE
@@ -38,3 +38,4 @@ target_link_libraries(Mawj PRIVATE
     juce::juce_recommended_lto_flags
     juce::juce_recommended_warning_flags
 )
+

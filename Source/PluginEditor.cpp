@@ -4,6 +4,7 @@ MawjAudioProcessorEditor::MawjAudioProcessorEditor (MawjAudioProcessor& p)
     : AudioProcessorEditor (&p), processor (p)
 {
     setSize (620, 560);
+    startTimerHz (20);
     title.setText ("Mawj", juce::dontSendNotification);
     title.setFont (juce::Font (juce::FontOptions (30.0f, juce::Font::bold)));
     title.setColour (juce::Label::textColourId, juce::Colour (0xffe8eef5));
@@ -21,6 +22,10 @@ MawjAudioProcessorEditor::MawjAudioProcessorEditor (MawjAudioProcessor& p)
     profiles.setText (processor.getSelectedProfile(), juce::dontSendNotification);
     profiles.onChange = [this] { processor.setSelectedProfile (profiles.getText()); refreshProfileDetails(); };
     addAndMakeVisible (profiles);
+
+    livePitch.setFont (juce::Font (juce::FontOptions (11.0f, juce::Font::bold)));
+    livePitch.setColour (juce::Label::textColourId, juce::Colour (0xff56d6c2));
+    addAndMakeVisible (livePitch);
 
     profileInfo.setFont (juce::Font (juce::FontOptions (11.0f)));
     profileInfo.setColour (juce::Label::textColourId, juce::Colour (0xffb7c5cd));
@@ -83,7 +88,7 @@ void MawjAudioProcessorEditor::paint (juce::Graphics& g)
     g.drawText ("Maqam profiles, ready to inspect.", 60, 109, getWidth() - 120, 22, juce::Justification::left);
     g.setColour (juce::Colour (0xffa7bbb8));
     g.setFont (juce::Font (juce::FontOptions (11.0f)));
-    g.drawText ("Degrees load from the bundled JSON profiles.", 60, 137, getWidth() - 120, 19, juce::Justification::left);
+    g.drawText ("Live pitch", 60, 136, 82, 18, juce::Justification::left);
     g.setColour (juce::Colour (0xff82909d));
     g.setFont (juce::Font (juce::FontOptions (9.0f, juce::Font::bold)));
     g.drawText ("PROFILE NOTES", 42, 248, getWidth() - 84, 16, juce::Justification::left);
@@ -96,9 +101,24 @@ void MawjAudioProcessorEditor::resized()
     subtitle.setBounds (43, 68, 320, 18);
     profileLabel.setBounds (42, 185, 160, 16);
     profiles.setBounds (42, 202, getWidth() - 84, 34);
+    livePitch.setBounds (142, 136, getWidth() - 202, 19);
     profileInfo.setBounds (42, 265, getWidth() - 84, 45);
     degreeList.setBounds (42, 340, getWidth() - 84, getHeight() - 406);
     status.setBounds (42, getHeight() - 54, getWidth() - 84, 18);
 }
 
 
+
+void MawjAudioProcessorEditor::timerCallback()
+{
+    const auto pitch = processor.getLivePitch();
+    if (pitch.frequencyHz <= 0.0 || pitch.note.isEmpty())
+    {
+        livePitch.setText ("Waiting for a clear voiced note", juce::dontSendNotification);
+        return;
+    }
+    const auto centsText = juce::String (pitch.offsetCents >= 0.0 ? "+" : "") + juce::String (pitch.offsetCents, 1) + "¢";
+    livePitch.setText (pitch.note + "   " + juce::String (pitch.frequencyHz, 1) + " Hz   ·   "
+                       + pitch.targetDegree + "   " + centsText,
+                       juce::dontSendNotification);
+}

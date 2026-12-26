@@ -11,10 +11,10 @@ The Open University introduction to maqam Bayati gives approximate intervals of 
 ## First milestone
 
 - JUCE VST3 shell loads the bundled JSON profile files and displays the selected profile degrees in `Source/`.
-- The current processor passes audio through unchanged; it is not a pitch-correction plugin yet.
+- The processor now tracks monophonic pitch and reports the nearest enabled profile degree and cents offset. Audio still passes through unchanged; pitch shifting/correction is not implemented yet.
 - Next: load and edit the profile JSON files dynamically in the plugin UI.
 - Next: present each degree as cents from the tonic, with separate ascending and descending values, tolerance, and enabled state.
-- Implement note detection and pitch shifting in later milestones; profiles alone do not process audio.
+- Next: implement the pitch-shifting stage and connect correction amount, speed, and tolerance controls.
 
 ## Build on Windows
 
